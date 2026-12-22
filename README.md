@@ -3,7 +3,11 @@
 Aider un bailleur à savoir quels logements classés F ou G étudier en premier
 pour une rénovation énergétique avant leur vente.
 
-**Statut :** projet en cours de construction (étape 0 : préparation).
+**Statut :** projet en cours de construction (étape 1 : besoin).
+
+## Documents du projet
+
+- [Étape 1 : le besoin](docs/01_besoin.md)
 
 ## Données prévues (gratuites, sur data.gouv.fr)
 
