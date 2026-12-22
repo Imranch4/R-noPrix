@@ -3,12 +3,13 @@
 Aider un bailleur à savoir quels logements classés F ou G étudier en premier
 pour une rénovation énergétique avant leur vente.
 
-**Statut :** projet en cours de construction (étape 2 : faisabilité).
+**Statut :** projet en cours de construction (étape 3 : cahier des charges).
 
 ## Documents du projet
 
 - [Étape 1 : le besoin](docs/01_besoin.md)
 - [Étape 2 : la faisabilité](docs/02_faisabilite.md)
+- [Étape 3 : le cahier des charges](docs/03_cahier_des_charges.md)
 
 ## Données prévues (gratuites, sur data.gouv.fr)
 
