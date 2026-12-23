@@ -38,3 +38,14 @@ models:
         description: Position est-ouest en Lambert 93 (mètres).
         data_tests:
           - not_null
+
+  - name: stg_communes
+    description: Communes et arrondissements municipaux, avec leur centre.
+    columns:
+      - name: code_commune
+        data_tests:
+          - not_null
+          - unique
+      - name: latitude
+        data_tests:
+          - not_null

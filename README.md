@@ -3,7 +3,7 @@
 Aider un bailleur à savoir quels logements classés F ou G étudier en premier
 pour une rénovation énergétique avant leur vente.
 
-**Statut :** projet en cours de construction (étape 5 : organisation).
+**Statut :** projet en cours de construction (étape 6 : données).
 
 ## Documents du projet
 
@@ -12,6 +12,7 @@ pour une rénovation énergétique avant leur vente.
 - [Étape 3 : le cahier des charges](docs/03_cahier_des_charges.md)
 - [Étape 4 : l'architecture](docs/04_architecture.md)
 - [Étape 5 : l'organisation](docs/05_organisation.md)
+- [Étape 6 : les données](docs/06_donnees.md)
 
 ## Données prévues (gratuites, sur data.gouv.fr)
 

@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: mart_ecarts_commune
+    description: >
+      Une ligne par commune et type de bien classés (règles R4 à R7). C'est la
+      seule table lue par le tableau de bord. Elle ne contient aucune adresse.
+      Un écart de prix ne prouve pas que la rénovation en est la cause.
+    columns:
+      - name: cle
+        description: Code commune + type de bien. Une seule ligne par couple.
+        data_tests:
+          - unique
+          - not_null
+      - name: ecart_pct
+        description: "(médiane passoires - médiane référence) / médiane référence. Ex. -0.12 = 12 % moins cher."
+        data_tests:
+          - not_null
+      - name: latitude
+        description: Centre de la commune (geo.api.gouv.fr), pour la carte.
+        data_tests:
+          - not_null

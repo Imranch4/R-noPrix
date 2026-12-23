@@ -29,3 +29,12 @@ sources:
           external_location: >-
             read_csv('../data/raw/dpe/dpe_*.csv', header = true, quote = '"',
                      all_varchar = true, union_by_name = true)
+
+      - name: communes
+        description: >
+          Communes et arrondissements municipaux (geo.api.gouv.fr : INSEE, DINUM,
+          OpenStreetMap). Code, nom, centre et population.
+        meta:
+          external_location: >-
+            read_csv('../data/raw/communes/communes_*.csv', header = true, quote = '"',
+                     all_varchar = true, union_by_name = true)
