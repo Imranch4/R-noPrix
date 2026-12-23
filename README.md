@@ -3,7 +3,7 @@
 Aider un bailleur à savoir quels logements classés F ou G étudier en premier
 pour une rénovation énergétique avant leur vente.
 
-**Statut :** projet en cours de construction (étape 7 : analyse).
+**Statut :** projet en cours de construction (étape 8 : tableau de bord).
 
 ## Documents du projet
 
@@ -14,6 +14,7 @@ pour une rénovation énergétique avant leur vente.
 - [Étape 5 : l'organisation](docs/05_organisation.md)
 - [Étape 6 : les données](docs/06_donnees.md)
 - [Étape 7 : l'analyse des écarts](docs/07_analyse.md)
+- [Étape 8 : le tableau de bord](docs/08_tableau_de_bord.md)
 
 ## Données prévues (gratuites, sur data.gouv.fr)
 

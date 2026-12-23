@@ -13,6 +13,10 @@ data/
 *.xlsx
 *.json.gz
 
+# ...SAUF le petit fichier de résultats agrégés par commune (aucune adresse),
+# créé par src/exporter_resultats.py et lu par le tableau de bord
+!app/donnees/resultats_commune.csv
+
 # --- Base de données DuckDB (fichier créé par nos scripts) ---
 *.duckdb
 *.duckdb.wal

@@ -1,0 +1,11 @@
+# Réglages de Streamlit (aucun secret ici : les secrets iraient dans secrets.toml,
+# qui est ignoré par Git).
+
+[theme]
+# Thème clair imposé : les couleurs de la carte et du graphique sont choisies
+# pour un fond blanc.
+base = "light"
+
+[browser]
+# N'envoie aucune statistique d'usage à Streamlit
+gatherUsageStats = false
