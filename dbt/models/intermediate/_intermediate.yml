@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_ventes
+    description: >
+      Une ligne par vente (règles R1 et R2). Ventes classiques de 2022 à 2025,
+      un seul logement, sans local commercial, prix au m² hors 1 % extrêmes.
+    columns:
+      - name: id_mutation
+        description: "Identifiant de la vente. Critère A1 : il n'apparaît qu'une fois."
+        data_tests:
+          - not_null
+          - unique
+      - name: type_bien
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['maison', 'appartement']
+      - name: prix_m2
+        description: Prix total de la vente divisé par la surface bâtie (euros par m²).
+        data_tests:
+          - not_null
+      - name: x_l93
+        description: Position est-ouest en Lambert 93 (mètres).
+        data_tests:
+          - not_null
