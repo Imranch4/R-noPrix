@@ -1,0 +1,31 @@
+version: 2
+
+# Les fichiers bruts téléchargés par src/telecharger_donnees.py.
+# dbt-duckdb les lit directement grâce à "external_location".
+# - Le joker * lit tous les départements et toutes les années téléchargés.
+# - quote='"' : certaines adresses DVF contiennent une virgule entre guillemets.
+# - all_varchar : tout est lu comme du texte ; les types (dates, nombres) sont
+#   mis explicitement dans les modèles staging. (Pas d'accolades ici : dbt-duckdb
+#   les utilise pour ses propres remplacements.)
+
+sources:
+  - name: raw
+    description: Fichiers bruts DVF et DPE (dossier data/raw, jamais sur GitHub).
+    tables:
+      - name: dvf
+        description: >
+          DVF géolocalisées (data.gouv.fr, Licence Ouverte 2.0).
+          Une ligne par bien et par parcelle : une même vente occupe souvent plusieurs lignes.
+        meta:
+          external_location: >-
+            read_csv('../data/raw/dvf/dvf_*.csv.gz', header = true, quote = '"',
+                     all_varchar = true, union_by_name = true)
+
+      - name: dpe
+        description: >
+          DPE logements existants depuis juillet 2021 (ADEME, Licence Ouverte 2.0).
+          Une ligne par diagnostic.
+        meta:
+          external_location: >-
+            read_csv('../data/raw/dpe/dpe_*.csv', header = true, quote = '"',
+                     all_varchar = true, union_by_name = true)

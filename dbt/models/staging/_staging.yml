@@ -1,0 +1,40 @@
+version: 2
+
+# Description des modèles staging et premiers tests automatiques.
+# dbt lance ces tests avec "dbt build" (ou "dbt test").
+
+models:
+  - name: stg_dvf_lignes
+    description: Lignes DVF nettoyées. Plusieurs lignes peuvent appartenir à la même vente.
+    columns:
+      - name: id_mutation
+        description: Identifiant de la vente. Il commence par l'année (ex. 2024-560674).
+        data_tests:
+          - not_null
+      - name: date_vente
+        data_tests:
+          - not_null
+      - name: code_commune
+        description: Code INSEE de la commune (texte, pour garder les zéros).
+        data_tests:
+          - not_null
+
+  - name: stg_dpe
+    description: Diagnostics DPE nettoyés, sans les anciens DPE remplacés.
+    columns:
+      - name: numero_dpe
+        description: Identifiant unique du diagnostic.
+        data_tests:
+          - not_null
+          - unique
+      - name: etiquette_dpe
+        description: Classe énergie, de A (très économe) à G (très énergivore).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+      - name: x_l93
+        description: Position est-ouest en Lambert 93 (mètres).
+        data_tests:
+          - not_null
