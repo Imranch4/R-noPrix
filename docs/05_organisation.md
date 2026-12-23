@@ -17,7 +17,7 @@ Chaque issue porte une **étiquette** (label) qui indique son étape, par exempl
 
 ## 2. La liste des tâches
 
-La liste complète est dans [outils/taches.py](../outils/taches.py) : 29 tâches,
+La liste complète est dans [outils/taches.py](../outils/taches.py) : 28 tâches,
 dont 8 terminées (étapes 0 à 5). Le script
 [outils/creer_taches_github.py](../outils/creer_taches_github.py) les crée dans
 GitHub. On peut le relancer sans créer de doublon.
@@ -31,7 +31,6 @@ GitHub. On peut le relancer sans créer de doublon.
 | 9. Tests | tests dbt, tests Python sur un mini jeu de données, GitHub Actions |
 | 10. Mise en ligne | vérifier l'hébergeur et la non-indexation, publier la démo |
 | 11. Documentation | README final |
-| 12. Candidature | CV, post LinkedIn, questions d'entretien |
 
 ## 3. Les habitudes de travail
 

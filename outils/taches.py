@@ -20,7 +20,6 @@ ETAPES = {
     9: "Tests",
     10: "Mise en ligne",
     11: "Documentation",
-    12: "Candidature",
 }
 
 TACHES = [
@@ -91,10 +90,6 @@ TACHES = [
     # --- Étape 11 : documentation ---
     (11, "Écrire le README final",
      "Captures d'écran, résultats, limites, commandes pour tout refaire.", False),
-
-    # --- Étape 12 : candidature ---
-    (12, "Préparer la candidature",
-     "3 lignes de CV, un post LinkedIn, 10 questions d'entretien.", False),
 
     # --- Plus tard ---
     (6, "Étendre au Nord (59) et au Rhône (69)",
