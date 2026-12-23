@@ -30,7 +30,7 @@ def verifier_fichier(chemin: Path) -> None:
     if not chemin.exists():
         raise SystemExit(
             f"Fichier introuvable : {chemin}\n"
-            "Lance d'abord : .venv\\Scripts\\python.exe src\\telecharger_echantillon.py"
+            "Lance d'abord : .venv\\Scripts\\python.exe src\\telecharger_donnees.py"
         )
 
 

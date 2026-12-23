@@ -131,7 +131,7 @@ de bien » ayant au moins N ventes F/G **et** N ventes A à D.
 ## Refaire ces calculs
 
 ```
-.venv\Scripts\python.exe src\telecharger_echantillon.py
+.venv\Scripts\python.exe src\telecharger_donnees.py --annees 2024
 .venv\Scripts\python.exe src\verifier_qualite.py
 .venv\Scripts\python.exe src\tester_liaison.py
 ```
