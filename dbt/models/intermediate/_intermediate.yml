@@ -24,3 +24,23 @@ models:
         description: Position est-ouest en Lambert 93 (mètres).
         data_tests:
           - not_null
+
+  - name: int_liaison_vente_dpe
+    description: >
+      Pour chaque vente reliée, le DPE retenu (règle R3). Les ventes sans DPE
+      trouvé n'y figurent pas.
+    columns:
+      - name: id_mutation
+        description: Une vente n'est reliée qu'à un seul DPE.
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('int_ventes')
+                field: id_mutation
+      - name: etiquette_dpe
+        data_tests:
+          - not_null
+      - name: numero_identique
+        description: "Contrôle : même numéro de rue côté vente et côté DPE (vide si un numéro manque)."

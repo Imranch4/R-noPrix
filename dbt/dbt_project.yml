@@ -19,6 +19,8 @@ vars:
   annee_min: 2022             # première année de ventes
   annee_max: 2025             # dernière année de ventes
   ecart_surface_max: 0.10     # R3 : surfaces à ±10 %
+  distance_max_m: 20          # R3 : distance maximale vente ↔ DPE, en mètres
+  taux_numero_min: 0.80       # A5 : part minimale de numéros de rue identiques
   seuil_ventes_min: 10        # R6 : ventes minimum dans chaque groupe
 
 # Comment chaque couche est enregistrée dans DuckDB
