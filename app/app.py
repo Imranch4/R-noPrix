@@ -242,7 +242,7 @@ def main() -> None:
         "Sources : DVF géolocalisées (data.gouv.fr, DGFiP) et DPE logements existants (ADEME), "
         "Licence Ouverte 2.0 ; centres des communes : geo.api.gouv.fr (INSEE, DINUM, OpenStreetMap). "
         "Résultats par commune uniquement : aucune adresse ni vente individuelle n'est affichée. "
-        "Méthode et limites : voir docs/07_analyse.md dans le dépôt du projet."
+        "Méthode, code et limites : [dépôt GitHub du projet](https://github.com/Imranch4/R-noPrix)."
     )
 
 

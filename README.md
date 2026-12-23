@@ -3,7 +3,9 @@
 Aider un bailleur à savoir quels logements classés F ou G étudier en premier
 pour une rénovation énergétique avant leur vente.
 
-**Statut :** projet en cours de construction (étape 9 : tests).
+**Statut :** projet en cours de construction (étape 10 : mise en ligne).
+
+**Démo en ligne : https://reno-prix.streamlit.app/**
 
 ![Tests](https://github.com/Imranch4/R-noPrix/actions/workflows/tests.yml/badge.svg)
 
@@ -18,6 +20,7 @@ pour une rénovation énergétique avant leur vente.
 - [Étape 7 : l'analyse des écarts](docs/07_analyse.md)
 - [Étape 8 : le tableau de bord](docs/08_tableau_de_bord.md)
 - [Étape 9 : les tests](docs/09_tests.md)
+- [Étape 10 : la mise en ligne](docs/10_mise_en_ligne.md)
 
 ## Données prévues (gratuites, sur data.gouv.fr)
 
