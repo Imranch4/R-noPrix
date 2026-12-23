@@ -1,0 +1,32 @@
+# Configuration du projet dbt Réno-Prix
+# dbt exécute les fichiers SQL du dossier models/ dans le bon ordre.
+
+name: reno_prix
+version: "0.1.0"
+profile: reno_prix   # nom du profil de connexion, défini dans profiles.yml
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets: ["target", "dbt_packages"]
+
+flags:
+  send_anonymous_usage_stats: false   # n'envoie aucune statistique d'usage à dbt Labs
+
+# Réglages des règles du cahier des charges (docs/03_cahier_des_charges.md)
+vars:
+  annee_min: 2022             # première année de ventes
+  annee_max: 2025             # dernière année de ventes
+  ecart_surface_max: 0.10     # R3 : surfaces à ±10 %
+  seuil_ventes_min: 10        # R6 : ventes minimum dans chaque groupe
+
+# Comment chaque couche est enregistrée dans DuckDB
+models:
+  reno_prix:
+    staging:
+      +materialized: view     # une "vue" : une requête enregistrée, recalculée à la lecture
+    intermediate:
+      +materialized: table    # une "table" : le résultat est stocké
+    marts:
+      +materialized: table

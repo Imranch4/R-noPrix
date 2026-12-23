@@ -1,0 +1,15 @@
+# Profil de connexion de dbt à DuckDB.
+# DuckDB est un simple fichier : il n'y a ni serveur, ni utilisateur, ni mot de passe.
+# Les chemins sont relatifs au dossier dbt/, d'où l'on lance les commandes dbt.
+
+reno_prix:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/reno_prix.duckdb   # la base (dans data/, donc ignorée par Git)
+      threads: 4
+      extensions:
+        - spatial                      # pour convertir les positions GPS en mètres
+      settings:
+        geometry_always_xy: true       # ordre des coordonnées : longitude, latitude
