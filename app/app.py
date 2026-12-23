@@ -9,6 +9,7 @@ agrégés par commune, sans aucune adresse ni vente individuelle.
 """
 
 import json
+import os
 from pathlib import Path
 
 import altair as alt
@@ -16,7 +17,8 @@ import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
-DOSSIER = Path(__file__).resolve().parent / "donnees"
+# Les tests peuvent pointer vers un autre dossier avec RENO_PRIX_DONNEES
+DOSSIER = Path(os.environ.get("RENO_PRIX_DONNEES", Path(__file__).resolve().parent / "donnees"))
 FICHIER_RESULTATS = DOSSIER / "resultats_commune.csv"
 FICHIER_INFOS = DOSSIER / "infos.json"
 
@@ -45,6 +47,10 @@ def charger() -> tuple[pd.DataFrame, dict]:
     df = pd.read_csv(FICHIER_RESULTATS, dtype={"code_departement": str, "code_commune": str})
     infos = json.loads(FICHIER_INFOS.read_text(encoding="utf-8"))
     return df, infos
+
+
+def nom_departement(code: str) -> str:
+    return NOMS_DEPARTEMENTS.get(code, f"Département {code}")
 
 
 def couleur(ecart: float) -> list[int]:
@@ -141,7 +147,7 @@ def graphique_fourchettes(df: pd.DataFrame, nb_max: int = 20) -> alt.Chart:
 
 def tableau(df: pd.DataFrame) -> None:
     affiche = df.assign(
-        departement=df["code_departement"].map(NOMS_DEPARTEMENTS),
+        departement=df["code_departement"].map(nom_departement),
         ecart=df["ecart_pct"] * 100,
         # même écriture que la colonne "Écart" (point décimal) pour un tableau cohérent
         fourchette=df.apply(lambda r: f"{r.ic95_bas * 100:+.1f} à {r.ic95_haut * 100:+.1f}", axis=1),
@@ -186,7 +192,8 @@ def main() -> None:
 
     # --- Filtres, sur une ligne au-dessus des résultats ---
     f1, f2, f3, f4 = st.columns([1.3, 1, 1.2, 1.2])
-    choix_dep = f1.selectbox("Département", [TOUS] + [NOMS_DEPARTEMENTS[d] for d in infos["departements"]])
+    noms = {nom_departement(d): d for d in infos["departements"]}
+    choix_dep = f1.selectbox("Département", [TOUS] + list(noms))
     choix_type = f2.radio("Type de bien", ["Tous", "Maison", "Appartement"], horizontal=True)
     n_max = int(min(df["nb_ventes_passoires"].max(), df["nb_ventes_reference"].max()))
     seuil = f3.slider("Ventes minimum de chaque côté", min_value=10, max_value=min(n_max, 100), value=10,
@@ -196,8 +203,7 @@ def main() -> None:
 
     vue = df[(df["nb_ventes_passoires"] >= seuil) & (df["nb_ventes_reference"] >= seuil)]
     if choix_dep != TOUS:
-        code = next(c for c, n in NOMS_DEPARTEMENTS.items() if n == choix_dep)
-        vue = vue[vue["code_departement"] == code]
+        vue = vue[vue["code_departement"] == noms[choix_dep]]
     if choix_type != "Tous":
         vue = vue[vue["type_bien"] == choix_type.lower()]
     if nets:

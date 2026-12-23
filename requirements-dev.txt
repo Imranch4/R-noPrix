@@ -1,0 +1,4 @@
+# Outils pour les tests (en plus de requirements.txt)
+# Installer avec : pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==9.1.0

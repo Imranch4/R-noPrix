@@ -8,8 +8,10 @@ Seules les colonnes de la LISTE BLANCHE ci-dessous sont exportées : aucune
 adresse ni aucune vente individuelle ne peut sortir, même par accident.
 """
 
+import argparse
 import json
 from datetime import date
+from pathlib import Path
 
 import duckdb
 
@@ -17,8 +19,6 @@ from lecture import RACINE, preparer_console
 
 BASE = RACINE / "data" / "reno_prix.duckdb"
 DOSSIER_EXPORT = RACINE / "app" / "donnees"
-FICHIER_RESULTATS = DOSSIER_EXPORT / "resultats_commune.csv"
-FICHIER_INFOS = DOSSIER_EXPORT / "infos.json"
 
 # Colonnes autorisées : uniquement des résultats agrégés par commune
 COLONNES_AUTORISEES = [
@@ -41,19 +41,20 @@ COLONNES_AUTORISEES = [
 ]
 
 
-def main() -> None:
-    preparer_console()
-    if not BASE.exists():
-        raise SystemExit(f"Base introuvable : {BASE}. Lance d'abord dbt build (voir dbt/README.md).")
-    con = duckdb.connect(str(BASE), read_only=True)
+def exporter(base: Path, dossier: Path) -> dict:
+    """Écrit resultats_commune.csv et infos.json dans `dossier`. Renvoie les infos."""
+    if not base.exists():
+        raise SystemExit(f"Base introuvable : {base}. Lance d'abord dbt build (voir dbt/README.md).")
+    con = duckdb.connect(str(base), read_only=True)
     resultats = con.sql(f"""
         select {", ".join(COLONNES_AUTORISEES)}
         from mart_resultats_commune
         order by code_departement, type_bien, rang
     """).df()
 
-    DOSSIER_EXPORT.mkdir(parents=True, exist_ok=True)
-    resultats.to_csv(FICHIER_RESULTATS, index=False, encoding="utf-8")
+    dossier.mkdir(parents=True, exist_ok=True)
+    fichier_resultats = dossier / "resultats_commune.csv"
+    resultats.to_csv(fichier_resultats, index=False, encoding="utf-8")
 
     periode = con.sql("select min(date_vente), max(date_vente) from int_ventes").fetchall()[0]
     infos = {
@@ -63,9 +64,19 @@ def main() -> None:
         "departements": sorted(resultats["code_departement"].unique().tolist()),
         "nb_resultats": len(resultats),
     }
-    FICHIER_INFOS.write_text(json.dumps(infos, ensure_ascii=False, indent=2), encoding="utf-8")
+    (dossier / "infos.json").write_text(json.dumps(infos, ensure_ascii=False, indent=2), encoding="utf-8")
+    con.close()
+    print(f"{len(resultats)} résultats exportés dans {fichier_resultats}")
+    return infos
 
-    print(f"{len(resultats)} résultats exportés dans {FICHIER_RESULTATS}")
+
+def main() -> None:
+    preparer_console()
+    parser = argparse.ArgumentParser(description="Exporte les résultats pour le tableau de bord")
+    parser.add_argument("--base", type=Path, default=BASE, help="base DuckDB à lire")
+    parser.add_argument("--sortie", type=Path, default=DOSSIER_EXPORT, help="dossier d'export")
+    args = parser.parse_args()
+    infos = exporter(args.base, args.sortie)
     print(f"Informations : {infos}")
 
 

@@ -2,6 +2,8 @@ version: 2
 
 # Les fichiers bruts téléchargés par src/telecharger_donnees.py.
 # dbt-duckdb les lit directement grâce à "external_location".
+# - Le dossier est ../data/raw, sauf si la variable d'environnement RENO_PRIX_RAW
+#   en donne un autre (c'est ce que font les tests, avec un mini jeu de données).
 # - Le joker * lit tous les départements et toutes les années téléchargés.
 # - quote='"' : certaines adresses DVF contiennent une virgule entre guillemets.
 # - all_varchar : tout est lu comme du texte ; les types (dates, nombres) sont
@@ -18,7 +20,7 @@ sources:
           Une ligne par bien et par parcelle : une même vente occupe souvent plusieurs lignes.
         meta:
           external_location: >-
-            read_csv('../data/raw/dvf/dvf_*.csv.gz', header = true, quote = '"',
+            read_csv('{{ env_var("RENO_PRIX_RAW", "../data/raw") }}/dvf/dvf_*.csv.gz', header = true, quote = '"',
                      all_varchar = true, union_by_name = true)
 
       - name: dpe
@@ -27,7 +29,7 @@ sources:
           Une ligne par diagnostic.
         meta:
           external_location: >-
-            read_csv('../data/raw/dpe/dpe_*.csv', header = true, quote = '"',
+            read_csv('{{ env_var("RENO_PRIX_RAW", "../data/raw") }}/dpe/dpe_*.csv', header = true, quote = '"',
                      all_varchar = true, union_by_name = true)
 
       - name: communes
@@ -36,5 +38,5 @@ sources:
           OpenStreetMap). Code, nom, centre et population.
         meta:
           external_location: >-
-            read_csv('../data/raw/communes/communes_*.csv', header = true, quote = '"',
+            read_csv('{{ env_var("RENO_PRIX_RAW", "../data/raw") }}/communes/communes_*.csv', header = true, quote = '"',
                      all_varchar = true, union_by_name = true)

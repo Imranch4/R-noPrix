@@ -7,7 +7,9 @@ reno_prix:
   outputs:
     dev:
       type: duckdb
-      path: ../data/reno_prix.duckdb   # la base (dans data/, donc ignorée par Git)
+      # la base (dans data/, donc ignorée par Git). Les tests en utilisent une autre
+      # grâce à la variable d'environnement RENO_PRIX_DB.
+      path: "{{ env_var('RENO_PRIX_DB', '../data/reno_prix.duckdb') }}"
       threads: 4
       extensions:
         - spatial                      # pour convertir les positions GPS en mètres

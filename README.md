@@ -3,7 +3,9 @@
 Aider un bailleur à savoir quels logements classés F ou G étudier en premier
 pour une rénovation énergétique avant leur vente.
 
-**Statut :** projet en cours de construction (étape 8 : tableau de bord).
+**Statut :** projet en cours de construction (étape 9 : tests).
+
+![Tests](https://github.com/Imranch4/R-noPrix/actions/workflows/tests.yml/badge.svg)
 
 ## Documents du projet
 
@@ -15,6 +17,7 @@ pour une rénovation énergétique avant leur vente.
 - [Étape 6 : les données](docs/06_donnees.md)
 - [Étape 7 : l'analyse des écarts](docs/07_analyse.md)
 - [Étape 8 : le tableau de bord](docs/08_tableau_de_bord.md)
+- [Étape 9 : les tests](docs/09_tests.md)
 
 ## Données prévues (gratuites, sur data.gouv.fr)
 
