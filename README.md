@@ -107,6 +107,7 @@ Détail : [docs/09_tests.md](docs/09_tests.md).
   l'indexation des données par les moteurs de recherche. La démo publie
   seulement des médianes d'au moins 10 ventes. C'est une interprétation, pas
   un avis juridique : voir [docs/10_mise_en_ligne.md](docs/10_mise_en_ligne.md).
+- Code : [licence MIT](LICENSE). Elle ne couvre pas les données, qui gardent la leur.
 
 ## Limites
 
